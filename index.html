@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Felicidades</title>
+     <style>
+    body {
+      text-align: center;
+      padding-top: 100px;
+      /* Degradado animado */
+      background: linear-gradient(270deg, #EB90F9, #F9D3F9, #F9B6E0, #EB90F9);
+      background-size: 400% 400%;
+      animation: gradientBG 8s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: transparent;
+      border: none;
+    }
+    #divInferior {
+      position: relative;
+      text-align: center;
+  display: none;
+    }
+    #divEncima {
+      background-color: rgba(0, 0, 0, 0.7); /* semitransparente */
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body bgcolor="#EB90F9">
+    <div align="center">
+        <!-- Audio de fondo -->
+        <audio id="audioFondo" src="CumpleañosFelixCorto.mp3" autoplay loop></audio>
+        <br>
+        <div id="divEncima" onclick="mostrarDebajo()">
+          <div onclick="lanzarConfeti()">
+            <button onclick="toggleAudio()" style="border-radius:10px; font-size:16px; margin-bottom:20px;"><img src="regalo.png" alt="regalo para abrir"></button>
+          </div>
+        </div>
+        <script>
+          window.onload = () => {
+            // Solo iniciar audio, no lanzar confeti automáticamente
+            const audio = document.getElementById('audioFondo');
+            if (audio) {
+              audio.volume = 0.5;
+              audio.play().catch(()=>{});
+            }
+          };
+          function toggleAudio() {
+            const audio = document.getElementById('audioFondo');
+            if (audio.paused) {
+              audio.play();
+            } else {
+              audio.pause();
+            }
+          }
+        </script>
+        <div id="divInferior">
+        <h1><font face="bradley hand" size="100%" shadow="true">FELICIDADES</font></h1>
+        <button onclick="lanzarConfeti()"><img src="ChatGPT Image 31 jul 2025, 23_37_27.png" alt="Felicidades" style="border-radius: 15px;" width="300" height="300"></button>
+
+        <h2><font face="marker felt" size="6" shadow="true">¡Que tengas un día muy especial!</font></h2>
+        <!-- <img src="Firma_Alejandro.png" alt="Firma_Alejandro" style="border-radius: 15px;" width="200" height="100"> -->
+        </div>
+  <!-- Confetti library from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function lanzarConfeti() {
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+    <script>
+    function mostrarDebajo() {
+      document.getElementById("divEncima").style.display = "none";
+      document.getElementById("divInferior").style.display = "block";
+    }
+  </script>
+    </div>
+</body>
